@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Lesson 1: Experiments - SOLUTION</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            color: #333;
+        }
+        .instructions {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <h1>JavaScript Variables & Data Types - SOLUTION</h1>
+    <div class="instructions">
+        <h2>Instructions:</h2>
+        <ol>
+            <li>Open the browser console (F12 or Right-click > Inspect > Console)</li>
+            <li>See all the exercise solutions running</li>
+            <li>Study the code below to understand the concepts</li>
+        </ol>
+    </div>
+
+    <script>
+        // Exercise 1: Your First Variables
+        console.log("=== EXERCISE 1: Your First Variables ===");
+        const myName = "Alex Smith";
+        const myAge = 16;
+        const myCity = "New York";
+        const iLikeJavaScript = true;
+
+        console.log(myName);
+        console.log(myAge);
+        console.log(myCity);
+        console.log(iLikeJavaScript);
+        console.log("");
+
+        // Exercise 2: Working with Numbers
+        console.log("=== EXERCISE 2: Working with Numbers ===");
+        const num1 = 25;
+        const num2 = 8;
+
+        const sum = num1 + num2;
+        const difference = num1 - num2;
+        const product = num1 * num2;
+        const quotient = num1 / num2;
+
+        console.log("Sum:", sum);
+        console.log("Difference:", difference);
+        console.log("Product:", product);
+        console.log("Quotient:", quotient);
+        console.log("");
+
+        // Exercise 3: String Manipulation
+        console.log("=== EXERCISE 3: String Manipulation ===");
+        const firstName = "Alex";
+        const lastName = "Johnson";
+        const hobby = "coding";
+
+        // Old way: concatenation
+        const fullName = firstName + " " + lastName;
+        console.log(fullName);
+
+        // Modern way: template literals
+        const introduction = `My name is ${firstName} ${lastName} and I love ${hobby}!`;
+        console.log(introduction);
+        console.log("");
+
+        // Exercise 4: Let vs Const
+        console.log("=== EXERCISE 4: Let vs Const ===");
+        const pi = 3.14159;
+        // pi = 3.14; // This would cause an error!
+        console.log("PI:", pi);
+
+        let score = 0;
+        console.log("Initial score:", score);
+        score = 10;
+        console.log("New score:", score);
+        score = score + 5;
+        console.log("Updated score:", score);
+        console.log("");
+
+        // Exercise 5: Build a Profile
+        console.log("=== EXERCISE 5: Build a Profile ===");
+        const studentName = "Emma Wilson";
+        const studentAge = 15;
+        const studentGrade = 10;
+        const studentSchool = "Lincoln High";
+        const favoriteSubject = "Mathematics";
+        const gpa = 3.8;
+
+        const profile = `
+========== STUDENT PROFILE ==========
+Name: ${studentName}
+Age: ${studentAge}
+Grade: ${studentGrade}
+School: ${studentSchool}
+Favorite Subject: ${favoriteSubject}
+GPA: ${gpa}
+=====================================
+        `;
+
+        console.log(profile);
+
+        console.log("All exercises completed! Check the console output above.");
+    </script>
+</body>
+</html>

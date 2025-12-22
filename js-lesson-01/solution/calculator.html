@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Calculator - SOLUTION</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f0f0f0;
+        }
+        .calculator {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .numbers {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .result {
+            background-color: #e8f4f8;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-size: 18px;
+        }
+        .result strong {
+            color: #0066cc;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <h1>Simple Calculator</h1>
+        <div id="results">
+            <!-- Results will be inserted here by JavaScript -->
+        </div>
+    </div>
+
+    <script>
+        // Step 1: Create two number variables
+        const num1 = 42;
+        const num2 = 7;
+
+        // Step 2: Calculate all operations
+        const sum = num1 + num2;
+        const difference = num1 - num2;
+        const product = num1 * num2;
+        const quotient = num1 / num2;
+        const remainder = num1 % num2;
+
+        // Step 3: Get the results div element
+        const resultsDiv = document.getElementById("results");
+
+        // Step 4: Create HTML content with all calculations using template literals
+        const htmlContent = `
+            <div class="numbers">
+                Working with: ${num1} and ${num2}
+            </div>
+            <div class="result">
+                <strong>Addition:</strong> ${num1} + ${num2} = ${sum}
+            </div>
+            <div class="result">
+                <strong>Subtraction:</strong> ${num1} - ${num2} = ${difference}
+            </div>
+            <div class="result">
+                <strong>Multiplication:</strong> ${num1} × ${num2} = ${product}
+            </div>
+            <div class="result">
+                <strong>Division:</strong> ${num1} ÷ ${num2} = ${quotient}
+            </div>
+            <div class="result">
+                <strong>Remainder:</strong> ${num1} % ${num2} = ${remainder}
+            </div>
+        `;
+
+        // Step 5: Display the results on the webpage
+        resultsDiv.innerHTML = htmlContent;
+
+        // Also log to console for debugging
+        console.log(`${num1} + ${num2} = ${sum}`);
+        console.log(`${num1} - ${num2} = ${difference}`);
+        console.log(`${num1} * ${num2} = ${product}`);
+        console.log(`${num1} / ${num2} = ${quotient}`);
+        console.log(`${num1} % ${num2} = ${remainder}`);
+    </script>
+</body>
+</html>
