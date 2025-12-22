@@ -1,6 +1,6 @@
 /*
-  Lesson 2 Solution: Semantic HTML + Box Model
-  Reference implementation with proper structure and spacing
+  Lesson 3 Solution: Images, Typography & Lists
+  With Google Fonts, styled images, and custom list styling
 */
 
 /* Reset and base styles */
@@ -13,7 +13,7 @@
 body {
   background-color: #0f172a;
   color: #e2e8f0;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   line-height: 1.6;
   min-height: 100vh;
 }
@@ -60,13 +60,14 @@ h1 {
 h2 {
   color: #38bdf8;
   font-size: 32px;
-  margin-bottom: 16px;
+  margin-bottom: 24px;
   font-weight: 600;
 }
 
 header p {
   font-size: 20px;
   color: #cbd5e1;
+  font-weight: 400;
 }
 
 /* Main content */
@@ -88,6 +89,43 @@ section p {
   font-size: 18px;
   color: #94a3b8;
   line-height: 1.8;
+  margin-bottom: 16px;
+}
+
+/* Image styles */
+figure {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+figure img {
+  border-radius: 50%;
+  border: 4px solid #38bdf8;
+  max-width: 200px;
+  height: auto;
+  box-shadow: 0 10px 30px rgba(56, 189, 248, 0.3);
+}
+
+/* List styles */
+section ul {
+  list-style: none;
+  padding: 0;
+}
+
+section li {
+  background-color: #334155;
+  padding: 15px 20px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  border-left: 4px solid #38bdf8;
+  color: #cbd5e1;
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+section li:hover {
+  background-color: #475569;
+  transform: translateX(5px);
 }
 
 /* Footer styles */
