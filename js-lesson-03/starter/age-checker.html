@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Age Checker App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .result-box {
+            background-color: #f0f7ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            min-height: 100px;
+        }
+        .activity {
+            background-color: #e8f5e9;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 4px solid #4caf50;
+        }
+        .restricted {
+            background-color: #ffebee;
+            border-left: 4px solid #f44336;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Age Checker</h1>
+        <div id="results">
+            <!-- Results will be inserted here -->
+        </div>
+    </div>
+
+    <script>
+        /*
+        MINI PROJECT INSTRUCTIONS:
+
+        Create an age validation app that checks what activities are allowed!
+
+        TODO 1: Set the user's age
+        const userAge = 16; // Change this to test different ages
+
+        TODO 2: Create a function to determine age category
+        - Create: getAgeCategory(age)
+        - Returns: "child" (0-12), "teen" (13-17), "adult" (18-64), "senior" (65+)
+        - Use if/else if/else statements
+
+        TODO 3: Create a function to check activity permissions
+        - canVote(age) - returns true if age >= 18
+        - canDrive(age) - returns true if age >= 16
+        - canWatchRMovie(age) - returns true if age >= 17
+        - canRetire(age) - returns true if age >= 65
+
+        TODO 4: Create a function that generates a complete report
+        - generateReport(age)
+        - Shows age category
+        - Lists all allowed activities
+        - Lists restricted activities
+        - Returns HTML string with all info
+
+        TODO 5: Display the report on the webpage
+        - Get the #results div
+        - Call generateReport(userAge)
+        - Use innerHTML to display
+
+        EXAMPLE OUTPUT for age 16:
+        - Category: Teen
+        - You CAN: Drive
+        - You CANNOT: Vote, Watch R-rated movies, Retire
+
+        Test with different ages: 10, 16, 18, 70
+        */
+
+        // TODO: Set user age
+        const userAge = 16;
+
+        // TODO: Create your functions here
+
+
+        // TODO: Generate and display the report
+
+
+        console.log("Age checker ready! Add your code.");
+    </script>
+</body>
+</html>
