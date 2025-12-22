@@ -1,268 +1,210 @@
-# Lesson 5: Flexbox Part 2 + Gallery
+# Lesson 6: CSS Grid + Advanced Layouts
 
 **Duration**: 3 hours
 **Difficulty**: Intermediate
 
 ## Learning Objectives
-- [ ] Master flex-wrap for multi-line layouts
-- [ ] Understand flex-grow, flex-shrink, and flex-basis
-- [ ] Create responsive image galleries with Flexbox
-- [ ] Use order property to reorder flex items
-- [ ] Build complex layouts with nested Flexbox
+- [ ] Understand CSS Grid fundamentals
+- [ ] Create two-dimensional layouts with Grid
+- [ ] Use grid-template-columns and grid-template-rows
+- [ ] Master grid-area for named layout areas
+- [ ] Build complex page layouts combining Grid and Flexbox
 
 ## Part 1: Theory (30 minutes)
 
-### Flex Wrap
-By default, flex items try to fit on one line. `flex-wrap` allows items to wrap to multiple lines:
+### What is CSS Grid?
+CSS Grid is a two-dimensional layout system for the web. Unlike Flexbox (one-dimensional), Grid lets you control both rows and columns simultaneously.
 
+### Grid Basics
 ```css
 .container {
-  display: flex;
-  flex-wrap: wrap;        /* nowrap | wrap | wrap-reverse */
+  display: grid;
+  grid-template-columns: 200px 200px 200px;  /* 3 columns, 200px each */
+  grid-template-rows: 100px 100px;           /* 2 rows, 100px each */
+  gap: 20px;                                  /* Space between items */
 }
 ```
 
-### Flex Item Sizing (The Flex Property)
-The `flex` property is shorthand for three properties:
+### Grid Template Columns/Rows
+**Flexible units**:
+```css
+.grid {
+  /* Fraction units (fr) - distributes available space */
+  grid-template-columns: 1fr 2fr 1fr;  /* Middle column is 2x wider */
 
+  /* Repeat function */
+  grid-template-columns: repeat(3, 1fr);  /* 3 equal columns */
+
+  /* Mix units */
+  grid-template-columns: 200px 1fr 1fr;   /* Fixed first, flexible rest */
+
+  /* Auto-fit with minmax */
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+```
+
+### Grid Lines and Placement
 ```css
 .item {
-  flex: 1 1 200px;
-  /* flex-grow | flex-shrink | flex-basis */
+  /* Place item by line numbers */
+  grid-column: 1 / 3;      /* Span from line 1 to 3 */
+  grid-row: 1 / 2;         /* First row */
+
+  /* Shorthand spanning */
+  grid-column: span 2;     /* Span 2 columns */
 }
 ```
 
-**Breaking it down**:
-- `flex-grow`: How much the item should grow relative to others (default: 0)
-- `flex-shrink`: How much the item should shrink (default: 1)
-- `flex-basis`: Initial size before growing/shrinking (default: auto)
-
-**Common patterns**:
+### Named Grid Areas
+Define layout templates with names:
 ```css
-.equal-width {
-  flex: 1;              /* Grow equally, basis auto */
+.container {
+  display: grid;
+  grid-template-areas:
+    "header header header"
+    "sidebar main main"
+    "footer footer footer";
+  grid-template-columns: 200px 1fr 1fr;
+  grid-template-rows: 80px 1fr 60px;
 }
 
-.fixed-width {
-  flex: 0 0 300px;      /* Don't grow or shrink, fixed 300px */
-}
-
-.flexible {
-  flex: 1 1 200px;      /* Grow and shrink, start at 200px */
-}
+.header { grid-area: header; }
+.sidebar { grid-area: sidebar; }
+.main { grid-area: main; }
+.footer { grid-area: footer; }
 ```
 
-### The Order Property
-Control the visual order of flex items without changing HTML:
-
-```css
-.first {
-  order: -1;            /* Appears first */
-}
-
-.last {
-  order: 1;             /* Appears last */
-}
-```
-
-### Nested Flexbox
-Flex items can also be flex containers:
-
-```css
-.outer {
-  display: flex;
-  gap: 20px;
-}
-
-.inner {
-  display: flex;
-  flex-direction: column;
-}
-```
+### Grid vs Flexbox
+- **Use Grid**: Two-dimensional layouts, page structure, complex grids
+- **Use Flexbox**: One-dimensional layouts, navigation, card rows
+- **Use Both**: Grid for page layout, Flexbox for components within
 
 ## Part 2: Practice (2 hours)
 
-### Task 1: Create Image Gallery (60 min)
-Build a responsive image gallery that wraps to multiple rows:
+### Task 1: Create Grid-Based Page Layout (60 min)
+Restructure your entire page with CSS Grid:
 
 ```html
-<section id="gallery">
-  <h2>Project Gallery</h2>
-  <div class="gallery-grid">
-    <div class="gallery-item">
-      <img src="images/project1.jpg" alt="Project 1">
-      <div class="overlay">
-        <h3>E-commerce Site</h3>
-        <p>Modern shopping experience</p>
-      </div>
-    </div>
-    <div class="gallery-item">
-      <img src="images/project2.jpg" alt="Project 2">
-      <div class="overlay">
-        <h3>Dashboard UI</h3>
-        <p>Data visualization</p>
-      </div>
-    </div>
-    <div class="gallery-item">
-      <img src="images/project3.jpg" alt="Project 3">
-      <div class="overlay">
-        <h3>Mobile App</h3>
-        <p>iOS & Android design</p>
-      </div>
-    </div>
-    <div class="gallery-item">
-      <img src="images/project4.jpg" alt="Project 4">
-      <div class="overlay">
-        <h3>Blog Platform</h3>
-        <p>Content management</p>
-      </div>
-    </div>
-    <div class="gallery-item">
-      <img src="images/project5.jpg" alt="Project 5">
-      <div class="overlay">
-        <h3>Social Network</h3>
-        <p>Community platform</p>
-      </div>
-    </div>
-    <div class="gallery-item">
-      <img src="images/project6.jpg" alt="Project 6">
-      <div class="overlay">
-        <h3>Portfolio Site</h3>
-        <p>Creative showcase</p>
-      </div>
-    </div>
-  </div>
-</section>
+<body class="grid-layout">
+  <header class="header">
+    <!-- Navigation stays same -->
+  </header>
+
+  <aside class="sidebar">
+    <h3>Quick Links</h3>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <!-- All sections here -->
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2024 John Doe. All rights reserved.</p>
+  </footer>
+</body>
 ```
 
-Style the gallery:
+```css
+.grid-layout {
+  display: grid;
+  grid-template-areas:
+    "header header"
+    "sidebar main"
+    "footer footer";
+  grid-template-columns: 250px 1fr;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100vh;
+}
+
+.header {
+  grid-area: header;
+}
+
+.sidebar {
+  grid-area: sidebar;
+  background-color: #1e293b;
+  padding: 30px 20px;
+  border-right: 1px solid #334155;
+}
+
+.main-content {
+  grid-area: main;
+}
+
+.footer {
+  grid-area: footer;
+}
+```
+
+### Task 2: Create Auto-Responsive Grid Gallery (30 min)
+Replace your Flexbox gallery with CSS Grid:
+
 ```css
 .gallery-grid {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 20px;
   margin-top: 30px;
 }
 
 .gallery-item {
-  flex: 1 1 calc(33.333% - 20px);
-  min-width: 250px;
+  aspect-ratio: 4/3;
   position: relative;
   overflow: hidden;
   border-radius: 8px;
-  aspect-ratio: 4/3;
-}
-
-.gallery-item img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.3s ease;
-}
-
-.gallery-item:hover img {
-  transform: scale(1.1);
-}
-
-.overlay {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background: linear-gradient(to top, rgba(15, 23, 42, 0.9), transparent);
-  padding: 20px;
-  transform: translateY(100%);
-  transition: transform 0.3s ease;
-}
-
-.gallery-item:hover .overlay {
-  transform: translateY(0);
-}
-
-.overlay h3 {
-  color: #38bdf8;
-  font-size: 18px;
-  margin-bottom: 4px;
-}
-
-.overlay p {
-  color: #cbd5e1;
-  font-size: 14px;
 }
 ```
 
-### Task 2: Flexible Card Grid (30 min)
-Update your project cards to wrap on smaller screens:
-
-```css
-.project-cards {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 24px;
-  margin-top: 30px;
-}
-
-.card {
-  flex: 1 1 300px;      /* Grow, shrink, min-width 300px */
-  background-color: #334155;
-  padding: 30px;
-  border-radius: 12px;
-}
-```
-
-### Task 3: Experiment with Flex Properties (30 min)
-Create a test section to experiment:
+### Task 3: Advanced Grid Card Layout (30 min)
+Create a mixed-size card layout:
 
 ```html
-<section id="flex-demo">
-  <h2>Flex Demo</h2>
-  <div class="flex-container">
-    <div class="flex-item grow-2">Grow: 2</div>
-    <div class="flex-item grow-1">Grow: 1</div>
-    <div class="flex-item grow-1">Grow: 1</div>
-  </div>
-</section>
+<div class="advanced-grid">
+  <div class="card featured">Featured Project</div>
+  <div class="card">Project 1</div>
+  <div class="card">Project 2</div>
+  <div class="card">Project 3</div>
+  <div class="card wide">Wide Project</div>
+  <div class="card">Project 4</div>
+</div>
 ```
 
 ```css
-.flex-container {
-  display: flex;
-  gap: 16px;
-  background-color: #334155;
-  padding: 20px;
-  border-radius: 8px;
+.advanced-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-auto-rows: 200px;
+  gap: 20px;
 }
 
-.flex-item {
-  background-color: #475569;
-  padding: 20px;
-  border-radius: 6px;
-  text-align: center;
+.featured {
+  grid-column: span 2;
+  grid-row: span 2;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
 }
 
-.grow-2 {
-  flex: 2 1 0;          /* Takes 2x space */
-}
-
-.grow-1 {
-  flex: 1 1 0;          /* Takes 1x space */
+.wide {
+  grid-column: span 2;
 }
 ```
 
-### Task 4: Reorder Elements (Optional Challenge)
-Use the `order` property to display your navigation in a different order on certain conditions.
-
 ## Review Checklist
-- [ ] Gallery wraps properly to multiple rows
-- [ ] Gallery items maintain aspect ratio
-- [ ] Hover effects show overlay information
-- [ ] Cards wrap on smaller viewport widths
-- [ ] Understand flex-grow, flex-shrink, flex-basis
-- [ ] Experimented with different flex values
+- [ ] Page uses CSS Grid for overall layout
+- [ ] Sidebar and main content are properly placed
+- [ ] Gallery uses grid with auto-fit/minmax
+- [ ] Understand grid-template-areas
+- [ ] Can place items using grid-column/grid-row
+- [ ] Know when to use Grid vs Flexbox
 
 ## Next Lesson Preview
-**Lesson 6**: CSS Grid for two-dimensional layouts and advanced page structures
+**Lesson 7**: Responsive design with media queries and mobile-first approach
 
 ```bash
-git checkout lesson-06
+git checkout lesson-07
 ```
