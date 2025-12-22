@@ -1,160 +1,232 @@
-# Lesson 3: Images, Typography & Lists
+# Lesson 4: Flexbox Part 1 + Navigation
 
 **Duration**: 3 hours
-**Difficulty**: Beginner
+**Difficulty**: Intermediate
 
 ## Learning Objectives
-- [ ] Add and optimize images with proper HTML
-- [ ] Use web fonts (Google Fonts)
-- [ ] Create and style lists (ordered/unordered)
-- [ ] Build an "About Me" section with profile photo
-- [ ] Handle Git merge conflicts
+- [ ] Understand Flexbox fundamentals (flex container and items)
+- [ ] Build a horizontal navigation bar with Flexbox
+- [ ] Create card layouts using Flexbox
+- [ ] Use justify-content and align-items properties
+- [ ] Build a responsive navigation header
 
-## Part 1: Theory (40 minutes)
+## Part 1: Theory (30 minutes)
 
-### Images in HTML
-```html
-<img src="images/photo.jpg" alt="Description of image" width="300">
-<figure>
-  <img src="images/photo.jpg" alt="Description">
-  <figcaption>Caption text here</figcaption>
-</figure>
-```
+### What is Flexbox?
+Flexbox (Flexible Box Layout) is a CSS layout model designed for one-dimensional layouts. It makes it easy to align items horizontally or vertically.
 
-**Best practices**:
-- Always include `alt` text for accessibility
-- Use relative paths: `images/photo.jpg`
-- Optimize images (< 200KB for web)
-- Use figure/figcaption for images with captions
-
-### Web Fonts (Google Fonts)
-```html
-<!-- In <head> -->
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-```
-
+### Key Concepts
 ```css
-body {
-  font-family: 'Inter', sans-serif;
+/* Make an element a flex container */
+.container {
+  display: flex;
 }
 ```
 
-### Lists
-```html
-<!-- Unordered list (bullets) -->
-<ul>
-  <li>Item 1</li>
-  <li>Item 2</li>
-</ul>
+**Main Axis vs Cross Axis**:
+- Main axis: horizontal by default (can be changed with flex-direction)
+- Cross axis: perpendicular to main axis
 
-<!-- Ordered list (numbers) -->
-<ol>
-  <li>First step</li>
-  <li>Second step</li>
-</ol>
+### Essential Flexbox Properties
+
+**Container properties**:
+```css
+.flex-container {
+  display: flex;
+  flex-direction: row;        /* row | column | row-reverse | column-reverse */
+  justify-content: center;    /* flex-start | flex-end | center | space-between | space-around */
+  align-items: center;        /* flex-start | flex-end | center | stretch | baseline */
+  gap: 20px;                  /* Space between flex items */
+}
+```
+
+**Item properties**:
+```css
+.flex-item {
+  flex: 1;                    /* Shorthand for flex-grow, flex-shrink, flex-basis */
+  align-self: flex-start;     /* Override align-items for this item */
+}
+```
+
+### Practical Example: Navigation Bar
+```html
+<nav class="navbar">
+  <div class="logo">Logo</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+```
+
+```css
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+}
 ```
 
 ## Part 2: Practice (2 hours)
 
-### Task 1: Add Profile Image (30 min)
-1. Create a placeholder profile image or use your own
-2. Save it in `images/profile.jpg`
-3. Update the About section:
+### Task 1: Create Flexbox Navigation (45 min)
+Refactor your existing navigation to use Flexbox:
 
 ```html
-<section id="about">
-  <h2>About Me</h2>
-  <figure>
-    <img src="images/profile.jpg" alt="Your Name - Profile Photo" width="300">
-  </figure>
-  <p>I build beautiful websites and solve problems with code.</p>
-</section>
+<header>
+  <nav class="navbar">
+    <div class="logo">
+      <h1>John Doe</h1>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="hero">
+    <h2>Web Developer | Designer | Creative Thinker</h2>
+  </div>
+</header>
 ```
 
-4. Style the image:
+Style the navigation:
 ```css
-figure {
-  text-align: center;
-  margin-bottom: 20px;
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  background-color: #1e293b;
 }
 
-figure img {
-  border-radius: 50%;  /* Circular image */
-  border: 4px solid #38bdf8;
-  max-width: 200px;
-  height: auto;
-}
-```
-
-### Task 2: Add Google Font (20 min)
-1. Visit [Google Fonts](https://fonts.google.com/)
-2. Choose a font (recommended: Inter, Poppins, or Roboto)
-3. Add the link to your HTML `<head>`
-4. Update CSS:
-```css
-body {
-  font-family: 'Inter', sans-serif;
-}
-```
-
-### Task 3: Create Skills List (30 min)
-```html
-<section id="skills">
-  <h2>My Skills</h2>
-  <ul>
-    <li>HTML5 - Semantic markup</li>
-    <li>CSS3 - Styling and layouts</li>
-    <li>Git - Version control</li>
-    <li>Problem solving</li>
-  </ul>
-</section>
-```
-
-Style the list:
-```css
-section ul {
+.nav-links {
+  display: flex;
+  gap: 30px;
   list-style: none;
+  margin: 0;
   padding: 0;
 }
 
-section li {
+.nav-links a {
+  color: #94a3b8;
+  text-decoration: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.nav-links a:hover {
   background-color: #334155;
-  padding: 15px 20px;
-  margin-bottom: 10px;
-  border-radius: 8px;
-  border-left: 4px solid #38bdf8;
+  color: #38bdf8;
 }
 ```
 
-### Task 4: Practice Git Merge (30 min)
-Create a feature branch, make changes, and practice merging:
+### Task 2: Create Project Cards with Flexbox (45 min)
+Add a projects section with card layout:
 
-```bash
-git checkout -b feature/add-profile-image
-# Make changes...
-git add .
-git commit -m "feat: add profile image and about section"
-
-git checkout -b feature/add-skills-list
-# Make changes...
-git add .
-git commit -m "feat: add skills list with custom styling"
-
-git checkout main
-git merge feature/add-profile-image
-git merge feature/add-skills-list
+```html
+<section id="projects">
+  <h2>My Projects</h2>
+  <div class="project-cards">
+    <div class="card">
+      <h3>Portfolio Website</h3>
+      <p>A responsive portfolio built with HTML and CSS</p>
+      <div class="tags">
+        <span>HTML</span>
+        <span>CSS</span>
+        <span>Flexbox</span>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Landing Page</h3>
+      <p>Modern landing page with smooth animations</p>
+      <div class="tags">
+        <span>HTML</span>
+        <span>CSS</span>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Blog Design</h3>
+      <p>Clean blog layout with typography focus</p>
+      <div class="tags">
+        <span>HTML</span>
+        <span>CSS</span>
+      </div>
+    </div>
+  </div>
+</section>
 ```
 
+Style the cards:
+```css
+.project-cards {
+  display: flex;
+  gap: 24px;
+  margin-top: 30px;
+}
+
+.card {
+  flex: 1;
+  background-color: #334155;
+  padding: 30px;
+  border-radius: 12px;
+  border: 1px solid #475569;
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: #38bdf8;
+}
+
+.card h3 {
+  color: #38bdf8;
+  margin-bottom: 12px;
+}
+
+.tags {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.tags span {
+  background-color: #475569;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  color: #cbd5e1;
+}
+```
+
+### Task 3: Experiment with Flexbox Properties (30 min)
+Try different combinations:
+1. Change `flex-direction` to `column` on `.project-cards`
+2. Try `justify-content: space-between` vs `space-around`
+3. Add `align-items: stretch` to make cards equal height
+4. Use `gap` property instead of margins
+
 ## Review Checklist
-- [ ] Profile image displays correctly
-- [ ] Image is styled (circular with border)
-- [ ] Web font is loaded and applied
-- [ ] Skills list is styled with custom bullets
-- [ ] Practiced Git branching and merging
+- [ ] Navigation uses Flexbox for horizontal layout
+- [ ] Navigation items are properly spaced
+- [ ] Project cards are displayed in a row
+- [ ] Cards have equal width (flex: 1)
+- [ ] Hover effects work on cards and navigation
+- [ ] All items are properly aligned
 
 ## Next Lesson Preview
-**Lesson 4**: Flexbox layouts and navigation design
+**Lesson 5**: Advanced Flexbox (wrap, grow/shrink) and image gallery
 
 ```bash
-git checkout lesson-04
+git checkout lesson-05
 ```
