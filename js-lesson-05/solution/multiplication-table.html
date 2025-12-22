@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiplication Table Generator - SOLUTION</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .table-container {
+            margin: 20px 0;
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 2px solid #667eea;
+            padding: 12px;
+            text-align: center;
+            font-size: 16px;
+        }
+        th {
+            background-color: #667eea;
+            color: white;
+            font-weight: bold;
+        }
+        td {
+            background-color: #f9f9f9;
+        }
+        td.row-header {
+            background-color: #764ba2;
+            color: white;
+            font-weight: bold;
+        }
+        tr:hover td {
+            background-color: #e8f4f8;
+        }
+        .info {
+            background-color: #fff3cd;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Multiplication Table Generator</h1>
+        <div id="tableContainer" class="table-container">
+            <!-- Table will be inserted here by JavaScript -->
+        </div>
+        <div class="info">
+            Open the console to see the loop operations!
+        </div>
+    </div>
+
+    <script>
+        // TODO 1: Generate a single row
+        const generateRow = (number, upTo) => {
+            const results = [];
+            for (let i = 1; i <= upTo; i++) {
+                results.push(number * i);
+            }
+            return results;
+        };
+
+        // TODO 2: Generate the full table (2D array)
+        const generateTable = (rows, columns) => {
+            const table = [];
+
+            for (let i = 1; i <= rows; i++) {
+                const row = [];
+                for (let j = 1; j <= columns; j++) {
+                    row.push(i * j);
+                }
+                table.push(row);
+            }
+
+            return table;
+        };
+
+        // TODO 3: Display the table as HTML
+        const displayTable = (rows, columns) => {
+            const table = generateTable(rows, columns);
+            const container = document.getElementById("tableContainer");
+
+            // Start building HTML
+            let html = "<table>";
+
+            // Create header row
+            html += "<tr><th></th>"; // Empty corner cell
+            for (let i = 1; i <= columns; i++) {
+                html += `<th>×${i}</th>`;
+            }
+            html += "</tr>";
+
+            // Create data rows
+            for (let i = 0; i < table.length; i++) {
+                html += "<tr>";
+                html += `<td class="row-header">${i + 1}</td>`; // Row number
+
+                for (let j = 0; j < table[i].length; j++) {
+                    html += `<td>${table[i][j]}</td>`;
+                }
+
+                html += "</tr>";
+            }
+
+            html += "</table>";
+            container.innerHTML = html;
+        };
+
+        // TODO 4: Generate and display a 10x10 table
+        console.log("=== GENERATING MULTIPLICATION TABLE ===");
+        displayTable(10, 10);
+
+        // Demonstrate the functions
+        console.log("\n=== TESTING INDIVIDUAL FUNCTIONS ===");
+
+        // Test generateRow
+        const row5 = generateRow(5, 10);
+        console.log("Row for 5:", row5);
+
+        // Test generateTable
+        const smallTable = generateTable(3, 3);
+        console.log("3x3 table:", smallTable);
+
+        // Log some multiplication facts
+        console.log("\n=== MULTIPLICATION FACTS ===");
+        for (let i = 1; i <= 5; i++) {
+            console.log(`${i} × 5 = ${i * 5}`);
+        }
+
+        // BONUS: Find perfect squares in the table
+        console.log("\n=== BONUS: PERFECT SQUARES IN 10x10 TABLE ===");
+        for (let i = 1; i <= 10; i++) {
+            const square = i * i;
+            console.log(`${i} × ${i} = ${square}`);
+        }
+
+        // BONUS: Sum all values in a row
+        console.log("\n=== BONUS: SUM OF ROW 5 ===");
+        const rowValues = generateRow(5, 10);
+        let sum = 0;
+        for (let i = 0; i < rowValues.length; i++) {
+            sum += rowValues[i];
+        }
+        console.log(`Sum of row 5: ${sum}`);
+    </script>
+</body>
+</html>

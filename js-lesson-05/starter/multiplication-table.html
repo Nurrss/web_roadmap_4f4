@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiplication Table Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .table-container {
+            margin: 20px 0;
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 2px solid #667eea;
+            padding: 12px;
+            text-align: center;
+            font-size: 16px;
+        }
+        th {
+            background-color: #667eea;
+            color: white;
+            font-weight: bold;
+        }
+        td {
+            background-color: #f9f9f9;
+        }
+        tr:hover td {
+            background-color: #e8f4f8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Multiplication Table Generator</h1>
+        <div id="tableContainer" class="table-container">
+            <!-- Table will be inserted here -->
+        </div>
+    </div>
+
+    <script>
+        /*
+        MINI PROJECT INSTRUCTIONS:
+
+        Build a multiplication table generator using loops!
+
+        TODO 1: Create a function to generate a single row
+        - Name: generateRow(number, upTo)
+        - Parameters: number (the number to multiply), upTo (how many times)
+        - Return: array of results
+        - Example: generateRow(5, 10) returns [5, 10, 15, 20, 25, 30, 35, 40, 45, 50]
+        - Use a for loop to calculate each multiplication
+
+        TODO 2: Create a function to generate the full table
+        - Name: generateTable(rows, columns)
+        - Parameters: rows (how many numbers), columns (how many multiplications)
+        - Use nested loops
+        - Outer loop: iterate through each number (1 to rows)
+        - Inner loop: calculate multiplications (1 to columns)
+        - Return: 2D array (array of arrays)
+
+        TODO 3: Create a function to display the table as HTML
+        - Name: displayTable(rows, columns)
+        - Generate the table using generateTable()
+        - Create HTML table with:
+          * Header row with column numbers (x1, x2, x3, etc.)
+          * Each row showing: number | results
+        - Use template literals to build the HTML
+        - Insert into #tableContainer
+
+        TODO 4: Generate and display a 10x10 multiplication table
+        - Call displayTable(10, 10)
+
+        BONUS CHALLENGES:
+        - Highlight perfect squares (4, 9, 16, etc.)
+        - Color-code even and odd results
+        - Generate tables for different ranges
+
+        EXAMPLE OUTPUT (3x3):
+           | x1 | x2 | x3 |
+        1  | 1  | 2  | 3  |
+        2  | 2  | 4  | 6  |
+        3  | 3  | 6  | 9  |
+        */
+
+        // TODO: Create your functions here
+
+
+        // TODO: Generate and display the table
+
+
+        console.log("Multiplication table generator ready! Add your code.");
+    </script>
+</body>
+</html>
