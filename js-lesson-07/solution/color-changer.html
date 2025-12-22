@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Changer - SOLUTION</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 50px;
+            transition: all 0.3s ease;
+            background-color: white;
+        }
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        h1 {
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+            font-size: 48px;
+            color: black;
+        }
+        h3 {
+            color: #333;
+            margin-top: 20px;
+        }
+        .button-group {
+            margin: 20px 0;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 10px;
+        }
+        button {
+            padding: 15px 30px;
+            margin: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            border: 2px solid #333;
+            border-radius: 5px;
+            transition: transform 0.2s;
+            font-weight: bold;
+        }
+        button:hover {
+            transform: scale(1.05);
+        }
+        #bgBlue { background-color: lightblue; }
+        #bgGreen { background-color: lightgreen; }
+        #bgPurple { background-color: lavender; }
+        #bgReset { background-color: #f0f0f0; }
+        #textRed { background-color: #ffcccb; }
+        #textWhite { background-color: #333; color: white; }
+        #textBlack { background-color: #f0f0f0; }
+        #sizeSmall { font-size: 12px; }
+        #sizeMedium { font-size: 16px; }
+        #sizeLarge { font-size: 20px; }
+        .info-box {
+            background-color: #e8f4f8;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+            border: 2px solid #667eea;
+        }
+        #message {
+            font-size: 18px;
+            margin: 0;
+            font-weight: bold;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 id="title">Color Changer App</h1>
+
+        <div class="info-box" id="infoBox">
+            <p id="message">Click buttons to change colors!</p>
+        </div>
+
+        <div class="button-group">
+            <h3>Background Colors</h3>
+            <button id="bgBlue" onclick="changeToBlue()">Blue</button>
+            <button id="bgGreen" onclick="changeToGreen()">Green</button>
+            <button id="bgPurple" onclick="changeToPurple()">Purple</button>
+            <button id="bgReset" onclick="resetBackground()">Reset</button>
+        </div>
+
+        <div class="button-group">
+            <h3>Text Colors</h3>
+            <button id="textRed" onclick="changeTextRed()">Red Text</button>
+            <button id="textWhite" onclick="changeTextWhite()">White Text</button>
+            <button id="textBlack" onclick="changeTextBlack()">Black Text</button>
+        </div>
+
+        <div class="button-group">
+            <h3>Text Sizes</h3>
+            <button id="sizeSmall" onclick="changeSizeSmall()">Small</button>
+            <button id="sizeMedium" onclick="changeSizeMedium()">Medium</button>
+            <button id="sizeLarge" onclick="changeSizeLarge()">Large</button>
+        </div>
+
+        <div class="button-group">
+            <h3>Bonus Features</h3>
+            <button onclick="randomColor()" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">Random Color</button>
+            <button onclick="toggleDarkMode()" style="background-color: #333; color: white;">Dark Mode</button>
+        </div>
+    </div>
+
+    <script>
+        // Select elements
+        const body = document.body;
+        const title = document.getElementById("title");
+        const message = document.getElementById("message");
+        const infoBox = document.getElementById("infoBox");
+
+        // Track dark mode state
+        let isDarkMode = false;
+
+        // TODO 1: Background Color Changers
+        const changeToBlue = () => {
+            body.style.backgroundColor = "lightblue";
+            message.textContent = "Background changed to blue!";
+            console.log("Background: blue");
+        };
+
+        const changeToGreen = () => {
+            body.style.backgroundColor = "lightgreen";
+            message.textContent = "Background changed to green!";
+            console.log("Background: green");
+        };
+
+        const changeToPurple = () => {
+            body.style.backgroundColor = "lavender";
+            message.textContent = "Background changed to purple!";
+            console.log("Background: purple");
+        };
+
+        const resetBackground = () => {
+            body.style.backgroundColor = "white";
+            message.textContent = "Background reset to white!";
+            isDarkMode = false;
+            console.log("Background: reset");
+        };
+
+        // TODO 2: Text Color Changers
+        const changeTextRed = () => {
+            title.style.color = "red";
+            message.textContent = "Text color changed to red!";
+            console.log("Text color: red");
+        };
+
+        const changeTextWhite = () => {
+            title.style.color = "white";
+            message.textContent = "Text color changed to white!";
+            console.log("Text color: white");
+        };
+
+        const changeTextBlack = () => {
+            title.style.color = "black";
+            message.textContent = "Text color changed to black!";
+            console.log("Text color: black");
+        };
+
+        // TODO 3: Text Size Changers
+        const changeSizeSmall = () => {
+            title.style.fontSize = "24px";
+            message.textContent = "Text size changed to small!";
+            console.log("Font size: small");
+        };
+
+        const changeSizeMedium = () => {
+            title.style.fontSize = "48px";
+            message.textContent = "Text size changed to medium!";
+            console.log("Font size: medium");
+        };
+
+        const changeSizeLarge = () => {
+            title.style.fontSize = "72px";
+            message.textContent = "Text size changed to large!";
+            console.log("Font size: large");
+        };
+
+        // BONUS: Random Color Generator
+        const randomColor = () => {
+            const colors = ["#FF6B6B", "#4ECDC4", "#45B7D1", "#FFA07A", "#98D8C8", "#F7DC6F", "#BB8FCE", "#85C1E2"];
+            const randomIndex = Math.floor(Math.random() * colors.length);
+            const selectedColor = colors[randomIndex];
+
+            body.style.backgroundColor = selectedColor;
+            message.textContent = `Random color applied: ${selectedColor}`;
+            console.log("Random color:", selectedColor);
+        };
+
+        // BONUS: Dark Mode Toggle
+        const toggleDarkMode = () => {
+            if (isDarkMode) {
+                // Switch to light mode
+                body.style.backgroundColor = "white";
+                body.style.color = "black";
+                title.style.color = "black";
+                infoBox.style.backgroundColor = "#e8f4f8";
+                infoBox.style.borderColor = "#667eea";
+                message.textContent = "Light mode activated!";
+                isDarkMode = false;
+            } else {
+                // Switch to dark mode
+                body.style.backgroundColor = "#1a1a1a";
+                body.style.color = "white";
+                title.style.color = "white";
+                infoBox.style.backgroundColor = "#2d2d2d";
+                infoBox.style.borderColor = "#667eea";
+                message.textContent = "Dark mode activated!";
+                isDarkMode = true;
+            }
+            console.log("Dark mode:", isDarkMode);
+        };
+
+        // Log initial state
+        console.log("=== COLOR CHANGER APP ===");
+        console.log("All functions loaded!");
+        console.log("Try clicking buttons or calling functions in console");
+        console.log("\nAvailable functions:");
+        console.log("- Background: changeToBlue(), changeToGreen(), changeToPurple(), resetBackground()");
+        console.log("- Text Color: changeTextRed(), changeTextWhite(), changeTextBlack()");
+        console.log("- Text Size: changeSizeSmall(), changeSizeMedium(), changeSizeLarge()");
+        console.log("- Bonus: randomColor(), toggleDarkMode()");
+    </script>
+</body>
+</html>

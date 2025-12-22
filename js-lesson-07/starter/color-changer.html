@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Changer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 50px;
+            transition: all 0.3s ease;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        h1 {
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+        }
+        .button-group {
+            margin: 20px 0;
+        }
+        button {
+            padding: 15px 30px;
+            margin: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            transition: transform 0.2s;
+        }
+        button:hover {
+            transform: scale(1.05);
+        }
+        .info-box {
+            background-color: #f0f0f0;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 id="title">Color Changer App</h1>
+
+        <div class="info-box" id="infoBox">
+            <p id="message">Click buttons to change colors!</p>
+        </div>
+
+        <div class="button-group">
+            <h3>Background Colors</h3>
+            <!-- TODO: Add onclick attributes or use JavaScript to add event listeners -->
+            <button id="bgBlue">Blue</button>
+            <button id="bgGreen">Green</button>
+            <button id="bgPurple">Purple</button>
+            <button id="bgReset">Reset</button>
+        </div>
+
+        <div class="button-group">
+            <h3>Text Colors</h3>
+            <button id="textRed">Red Text</button>
+            <button id="textWhite">White Text</button>
+            <button id="textBlack">Black Text</button>
+        </div>
+
+        <div class="button-group">
+            <h3>Text Sizes</h3>
+            <button id="sizeSmall">Small</button>
+            <button id="sizeMedium">Medium</button>
+            <button id="sizeLarge">Large</button>
+        </div>
+    </div>
+
+    <script>
+        /*
+        MINI PROJECT INSTRUCTIONS:
+
+        Build an interactive color changer using DOM manipulation!
+
+        TODO 1: Background Color Changers
+        - Select the body element
+        - Create functions to change body background color:
+          * changeToBlue() - sets backgroundColor to "lightblue"
+          * changeToGreen() - sets backgroundColor to "lightgreen"
+          * changeToPurple() - sets backgroundColor to "lavender"
+          * resetBackground() - sets backgroundColor to "white"
+
+        TODO 2: Text Color Changers
+        - Select the h1 title element
+        - Create functions to change title color:
+          * changeTextRed() - sets color to "red"
+          * changeTextWhite() - sets color to "white"
+          * changeTextBlack() - sets color to "black"
+
+        TODO 3: Text Size Changers
+        - Select the h1 title element
+        - Create functions to change font size:
+          * changeSizeSmall() - sets fontSize to "24px"
+          * changeSizeMedium() - sets fontSize to "48px"
+          * changeSizeLarge() - sets fontSize to "72px"
+
+        TODO 4: Update Message
+        - Select the #message element
+        - Update the message when each action is performed
+        - Example: "Background changed to blue!"
+
+        TODO 5: Connect buttons to functions
+        - You'll learn proper event listeners in the next lesson
+        - For now, you can test by calling functions directly in console
+        - OR add onclick="functionName()" to button HTML
+
+        BONUS CHALLENGES:
+        - Add a random color generator
+        - Create a dark mode toggle
+        - Change the info box styling too
+        - Add more color options
+        */
+
+        // TODO: Write your code here
+        // Select elements
+
+
+        // Create color changing functions
+
+
+        // Test your functions in the console!
+        console.log("Color changer ready! Create your functions.");
+    </script>
+</body>
+</html>
