@@ -1,6 +1,6 @@
 /*
-  Lesson 9 Solution: Forms + Interactivity
-  Contact form with HTML5 validation and Formspree integration
+  Lesson 10 Solution: Best Practices + Final Polish
+  Production-ready portfolio with accessibility, SEO, and performance optimizations
 */
 
 /* Reset and base styles */
@@ -595,6 +595,32 @@ footer p {
 }
 
 .submit-btn:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+/* ==================== ACCESSIBILITY ==================== */
+/* Skip link for keyboard navigation */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: var(--primary-color);
+  color: var(--bg-dark);
+  padding: 8px 16px;
+  text-decoration: none;
+  z-index: 100;
+  border-radius: 0 0 4px 0;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* Focus visible styles for keyboard navigation */
+a:focus-visible,
+button:focus-visible {
   outline: 2px solid var(--primary-color);
   outline-offset: 2px;
 }

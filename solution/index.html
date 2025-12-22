@@ -3,16 +3,35 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="John Doe - Web Developer Portfolio">
-  <title>My Portfolio - John Doe</title>
+  <meta name="description" content="John Doe - Web Developer specializing in modern, responsive websites with clean code and beautiful design">
+  <meta name="keywords" content="web developer, HTML, CSS, portfolio, responsive design, freelance">
+  <meta name="author" content="John Doe">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yourusername.github.io/portfolio/">
+  <meta property="og:title" content="John Doe - Web Developer Portfolio">
+  <meta property="og:description" content="Modern web developer creating beautiful, responsive websites">
+  <meta property="og:image" content="https://yourusername.github.io/portfolio/images/og-image.jpg">
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://yourusername.github.io/portfolio/">
+  <meta property="twitter:title" content="John Doe - Web Developer Portfolio">
+  <meta property="twitter:description" content="Modern web developer creating beautiful, responsive websites">
+  <meta property="twitter:image" content="https://yourusername.github.io/portfolio/images/og-image.jpg">
+
+  <title>John Doe - Web Developer Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="grid-layout">
-  <header class="header">
-    <nav class="navbar">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="header" role="banner">
+    <nav class="navbar" role="navigation" aria-label="Main navigation">
       <div class="logo">
         <h1>John Doe</h1>
       </div>
@@ -47,7 +66,7 @@
     </div>
   </aside>
 
-  <main class="main-content">
+  <main class="main-content" id="main-content" role="main">
     <section id="about">
       <h2>About Me</h2>
       <figure>
@@ -207,7 +226,7 @@
     </section>
   </main>
 
-  <footer class="footer">
+  <footer class="footer" role="contentinfo">
     <p>&copy; 2024 John Doe. All rights reserved.</p>
   </footer>
 </body>
