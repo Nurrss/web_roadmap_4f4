@@ -1,6 +1,14 @@
-# Web Development Roadmap - HTML & CSS Course
+# Web Development Roadmap - Complete Frontend Course
 
-A comprehensive, project-based HTML and CSS curriculum for students aged 15-16. Students build a real portfolio website progressively over 10 lessons.
+A comprehensive, project-based web development curriculum for students aged 15-16. Students learn HTML, CSS, and JavaScript from fundamentals to building real projects.
+
+## 📚 Two Complete Courses
+
+### Course 1: HTML & CSS (10 Lessons)
+Build a professional portfolio website from scratch
+
+### Course 2: JavaScript (14 Lessons)
+Learn programming fundamentals and add interactivity to your projects
 
 ## Course Philosophy
 
@@ -21,6 +29,10 @@ A comprehensive, project-based HTML and CSS curriculum for students aged 15-16. 
 
 ## Course Structure
 
+---
+
+## 🎨 HTML & CSS Course
+
 ### 10 Progressive Lessons
 
 | Lesson | Topics | Duration | Outcome |
@@ -38,6 +50,47 @@ A comprehensive, project-based HTML and CSS curriculum for students aged 15-16. 
 
 **Total Time**: 32-38 hours (8-10 weeks at 4h/week)
 
+---
+
+## 💻 JavaScript Course
+
+### 14 Progressive Lessons
+
+**Phase 1: JavaScript Fundamentals (Lessons 1-6)**
+
+| Lesson | Topics | Duration | Outcome |
+|--------|--------|----------|---------|
+| JS-1 | Variables, data types, operators | 3h | Basic calculations in console |
+| JS-2 | Functions, parameters, return values | 3h | Reusable code blocks |
+| JS-3 | Conditionals (if/else), logic | 3h | Decision-making programs |
+| JS-4 | Arrays, array methods | 3-4h | Working with lists of data |
+| JS-5 | Loops (for, while) | 3-4h | Repeating actions |
+| JS-6 | Objects, properties | 3-4h | Structured data |
+
+**Phase 2: DOM Manipulation (Lessons 7-9)**
+
+| Lesson | Topics | Duration | Outcome |
+|--------|--------|----------|---------|
+| JS-7 | DOM introduction, selecting elements | 3-4h | Manipulate webpage content |
+| JS-8 | Events, event listeners | 3-4h | Handle user interactions |
+| JS-9 | Array methods (forEach, map, filter) | 4h | Dynamic content rendering |
+
+**Phase 3: Real Projects (Lessons 10-14)**
+
+| Lesson | Topics | Duration | Outcome |
+|--------|--------|----------|---------|
+| JS-10 | Project: Todo List App (CRUD) | 5-6h | Complete task manager |
+| JS-11 | Project: Calculator | 4-5h | Functional calculator |
+| JS-12 | localStorage, data persistence | 4h | Apps that remember data |
+| JS-13 | Form validation, RegEx | 4h | Professional forms |
+| JS-14 | Final Project: Interactive Portfolio | 5-6h | Portfolio with JavaScript |
+
+**Total Time**: 50-60 hours (12-15 weeks at 4h/week)
+
+**Prerequisites**: Complete HTML & CSS course first
+
+---
+
 ## Getting Started
 
 ### For Students
@@ -48,7 +101,7 @@ A comprehensive, project-based HTML and CSS curriculum for students aged 15-16. 
    cd web_roadmap_4f4
    ```
 
-2. **Start with Lesson 1**:
+2. **Start HTML & CSS Course (Lesson 1)**:
    ```bash
    git checkout lesson-01
    ```
@@ -59,9 +112,17 @@ A comprehensive, project-based HTML and CSS curriculum for students aged 15-16. 
 4. **Complete the practice exercises**:
    Follow step-by-step instructions
 
-5. **Move to next lesson**:
+5. **Move through HTML/CSS lessons**:
    ```bash
    git checkout lesson-02
+   git checkout lesson-03
+   # ... continue through lesson-10
+   ```
+
+6. **Start JavaScript Course**:
+   ```bash
+   git checkout js-lesson-01
+   # Work through js-lesson-01 to js-lesson-14
    ```
 
 ### For Teachers
