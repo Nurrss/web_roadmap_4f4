@@ -1,50 +1,105 @@
 /*
-  Lesson 1 Solution: HTML Basics + CSS Styling
-  This is a reference implementation for teachers
+  Lesson 2 Solution: Semantic HTML + Box Model
+  Reference implementation with proper structure and spacing
 */
 
-/* Reset default browser styles */
+/* Reset and base styles */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-/* Style the body */
 body {
-  background-color: #0f172a;  /* Dark blue background */
-  color: #e2e8f0;             /* Light gray text */
+  background-color: #0f172a;
+  color: #e2e8f0;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  padding: 40px;
   line-height: 1.6;
-  text-align: center;
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
 }
 
-/* Style the main heading */
+/* Header section */
+header {
+  background-color: #1e293b;
+  padding: 40px 20px;
+  text-align: center;
+  border-bottom: 3px solid #38bdf8;
+}
+
+/* Navigation styles */
+nav {
+  margin-bottom: 30px;
+  padding: 15px;
+  background-color: #334155;
+  border-radius: 8px;
+}
+
+nav a {
+  color: #94a3b8;
+  text-decoration: none;
+  margin: 0 15px;
+  font-size: 18px;
+  padding: 8px 16px;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+nav a:hover {
+  color: #38bdf8;
+  background-color: #475569;
+}
+
+/* Heading styles */
 h1 {
-  color: #38bdf8;             /* Bright blue */
+  color: #38bdf8;
   font-size: 48px;
   margin-bottom: 16px;
   font-weight: 700;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
 }
 
-/* Style paragraphs */
-p {
+h2 {
+  color: #38bdf8;
+  font-size: 32px;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
+header p {
   font-size: 20px;
-  margin-bottom: 12px;
-  color: #94a3b8;             /* Muted gray */
-  max-width: 600px;
+  color: #cbd5e1;
 }
 
-/* Add some hover effect for future interactivity */
-p:first-of-type {
-  font-size: 22px;
-  color: #cbd5e1;
-  font-weight: 500;
+/* Main content */
+main {
+  padding: 60px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+section {
+  background-color: #1e293b;
+  padding: 40px;
+  margin-bottom: 30px;
+  border-radius: 12px;
+  border: 1px solid #334155;
+}
+
+section p {
+  font-size: 18px;
+  color: #94a3b8;
+  line-height: 1.8;
+}
+
+/* Footer styles */
+footer {
+  background-color: #1e293b;
+  padding: 30px 20px;
+  text-align: center;
+  border-top: 3px solid #38bdf8;
+  margin-top: 60px;
+}
+
+footer p {
+  color: #64748b;
+  font-size: 14px;
 }
