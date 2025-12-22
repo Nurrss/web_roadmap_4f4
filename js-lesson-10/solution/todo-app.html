@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List App - SOLUTION</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        h1 { text-align: center; color: #333; margin-bottom: 30px; }
+        .input-section {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        input[type="text"] {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+        button:hover { transform: scale(1.05); }
+        button:active { transform: scale(0.95); }
+        .add-btn { background: #667eea; color: white; }
+        .filters {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+        .filter-btn {
+            background: #f0f0f0;
+            color: #333;
+            padding: 8px 16px;
+            font-size: 14px;
+        }
+        .filter-btn.active { background: #764ba2; color: white; }
+        .todo-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: #f9f9f9;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        .todo-item:hover { background: #f0f0f0; }
+        .todo-item.completed {
+            opacity: 0.6;
+            background: #e8f5e9;
+        }
+        .todo-item.completed .todo-text {
+            text-decoration: line-through;
+            color: #666;
+        }
+        .todo-item input[type="checkbox"] {
+            margin-right: 10px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+        .todo-text { flex: 1; font-size: 16px; }
+        .delete-btn {
+            background: #f44336;
+            color: white;
+            padding: 6px 12px;
+            font-size: 14px;
+        }
+        .stats {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+            font-size: 14px;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>My Todo List</h1>
+
+        <div class="input-section">
+            <input type="text" id="todoInput" placeholder="Add a new todo...">
+            <button class="add-btn" id="addBtn">Add</button>
+        </div>
+
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="active">Active</button>
+            <button class="filter-btn" data-filter="completed">Completed</button>
+        </div>
+
+        <div id="todoList"></div>
+
+        <div class="stats" id="stats"></div>
+    </div>
+
+    <script>
+        // TODO 1: Initialize data
+        let todos = [];
+        let nextId = 1;
+        let currentFilter = 'all';
+
+        // Select elements
+        const todoInput = document.getElementById('todoInput');
+        const addBtn = document.getElementById('addBtn');
+        const todoList = document.getElementById('todoList');
+        const statsDiv = document.getElementById('stats');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+
+        // TODO 2: Add todo function
+        const addTodo = (text) => {
+            if (!text.trim()) return;
+
+            const newTodo = {
+                id: nextId++,
+                text: text.trim(),
+                completed: false
+            };
+
+            todos.push(newTodo);
+            renderTodos(currentFilter);
+            console.log('Added todo:', newTodo);
+        };
+
+        // TODO 3: Delete todo function
+        const deleteTodo = (id) => {
+            todos = todos.filter((todo) => todo.id !== id);
+            renderTodos(currentFilter);
+            console.log('Deleted todo with id:', id);
+        };
+
+        // TODO 4: Toggle todo completion
+        const toggleTodo = (id) => {
+            const todo = todos.find((todo) => todo.id === id);
+            if (todo) {
+                todo.completed = !todo.completed;
+                renderTodos(currentFilter);
+                console.log('Toggled todo:', todo);
+            }
+        };
+
+        // TODO 5: Render todos
+        const renderTodos = (filter = 'all') => {
+            let filteredTodos = todos;
+
+            if (filter === 'active') {
+                filteredTodos = todos.filter((todo) => !todo.completed);
+            } else if (filter === 'completed') {
+                filteredTodos = todos.filter((todo) => todo.completed);
+            }
+
+            if (filteredTodos.length === 0) {
+                todoList.innerHTML = '<div class="empty-state">No todos to show!</div>';
+            } else {
+                const html = filteredTodos.map((todo) => `
+                    <div class="todo-item ${todo.completed ? 'completed' : ''}">
+                        <input type="checkbox" ${todo.completed ? 'checked' : ''} data-id="${todo.id}">
+                        <span class="todo-text">${todo.text}</span>
+                        <button class="delete-btn" data-id="${todo.id}">Delete</button>
+                    </div>
+                `).join('');
+
+                todoList.innerHTML = html;
+            }
+
+            updateStats();
+        };
+
+        // TODO 6: Update statistics
+        const updateStats = () => {
+            const total = todos.length;
+            const active = todos.filter((todo) => !todo.completed).length;
+            const completed = todos.filter((todo) => todo.completed).length;
+
+            statsDiv.innerHTML = `
+                Total: ${total} | Active: ${active} | Completed: ${completed}
+            `;
+        };
+
+        // TODO 7: Event listeners
+        addBtn.addEventListener('click', () => {
+            addTodo(todoInput.value);
+            todoInput.value = '';
+        });
+
+        todoInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                addTodo(todoInput.value);
+                todoInput.value = '';
+            }
+        });
+
+        // Filter buttons
+        filterButtons.forEach((button) => {
+            button.addEventListener('click', () => {
+                filterButtons.forEach((btn) => btn.classList.remove('active'));
+                button.classList.add('active');
+                currentFilter = button.dataset.filter;
+                renderTodos(currentFilter);
+            });
+        });
+
+        // Event delegation for checkboxes and delete buttons
+        todoList.addEventListener('click', (e) => {
+            if (e.target.type === 'checkbox') {
+                const id = parseInt(e.target.dataset.id);
+                toggleTodo(id);
+            } else if (e.target.classList.contains('delete-btn')) {
+                const id = parseInt(e.target.dataset.id);
+                deleteTodo(id);
+            }
+        });
+
+        // Initialize
+        renderTodos();
+
+        console.log('=== TODO APP ===');
+        console.log('Todo app initialized!');
+        console.log('Features: Add, Delete, Toggle, Filter');
+    </script>
+</body>
+</html>
