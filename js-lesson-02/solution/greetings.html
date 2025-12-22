@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Greeting Generator - SOLUTION</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 700px;
+            margin: 50px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .greeting-box {
+            background-color: #f0f7ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 5px solid #667eea;
+        }
+        .greeting-box h3 {
+            margin-top: 0;
+            color: #667eea;
+        }
+        .greeting {
+            font-size: 18px;
+            color: #333;
+            margin: 10px 0;
+        }
+        .info {
+            background-color: #fff3cd;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Greeting Generator</h1>
+        <div id="greetings">
+            <!-- Greetings will be inserted here by JavaScript -->
+        </div>
+        <div class="info">
+            <strong>Open the console to see the code in action!</strong>
+        </div>
+    </div>
+
+    <script>
+        // User information
+        const userName = "Sarah";
+        const userAge = 16;
+        const userCity = "Boston";
+
+        // TODO 1: Create greeting functions with different styles
+        const createFormalGreeting = (name) => {
+            return `Good day, ${name}. How do you do?`;
+        };
+
+        const createCasualGreeting = (name) => {
+            return `Hey ${name}! What's up?`;
+        };
+
+        const createFriendlyGreeting = (name) => {
+            return `Hi ${name}! Great to see you!`;
+        };
+
+        const createEnthusiasticGreeting = (name) => {
+            return `OMG ${name}!!! So happy to meet you!`;
+        };
+
+        // TODO 2: Time-based greeting
+        const getTimeGreeting = (name) => {
+            const hour = new Date().getHours();
+            let timeOfDay;
+
+            if (hour >= 5 && hour < 12) {
+                timeOfDay = "morning";
+            } else if (hour >= 12 && hour < 18) {
+                timeOfDay = "afternoon";
+            } else if (hour >= 18 && hour < 24) {
+                timeOfDay = "evening";
+            } else {
+                timeOfDay = "night";
+            }
+
+            return `Good ${timeOfDay}, ${name}!`;
+        };
+
+        // TODO 3: Personalized greeting with multiple parameters
+        const personalizedGreeting = (name, age, city) => {
+            return `Hello ${name}! You are ${age} years old and live in ${city}. Welcome!`;
+        };
+
+        // TODO 4: Display all greetings on the page
+        const greetingsDiv = document.getElementById("greetings");
+
+        const htmlContent = `
+            <div class="greeting-box">
+                <h3>Formal Greeting</h3>
+                <div class="greeting">${createFormalGreeting(userName)}</div>
+            </div>
+            <div class="greeting-box">
+                <h3>Casual Greeting</h3>
+                <div class="greeting">${createCasualGreeting(userName)}</div>
+            </div>
+            <div class="greeting-box">
+                <h3>Friendly Greeting</h3>
+                <div class="greeting">${createFriendlyGreeting(userName)}</div>
+            </div>
+            <div class="greeting-box">
+                <h3>Enthusiastic Greeting</h3>
+                <div class="greeting">${createEnthusiasticGreeting(userName)}</div>
+            </div>
+            <div class="greeting-box">
+                <h3>Time-Based Greeting</h3>
+                <div class="greeting">${getTimeGreeting(userName)}</div>
+            </div>
+            <div class="greeting-box">
+                <h3>Personalized Greeting</h3>
+                <div class="greeting">${personalizedGreeting(userName, userAge, userCity)}</div>
+            </div>
+        `;
+
+        greetingsDiv.innerHTML = htmlContent;
+
+        // Log to console as well
+        console.log("=== GREETING GENERATOR ===");
+        console.log("Formal:", createFormalGreeting(userName));
+        console.log("Casual:", createCasualGreeting(userName));
+        console.log("Friendly:", createFriendlyGreeting(userName));
+        console.log("Enthusiastic:", createEnthusiasticGreeting(userName));
+        console.log("Time-based:", getTimeGreeting(userName));
+        console.log("Personalized:", personalizedGreeting(userName, userAge, userCity));
+
+        // BONUS: Random greeting selector
+        const getRandomGreeting = (name) => {
+            const greetingFunctions = [
+                createFormalGreeting,
+                createCasualGreeting,
+                createFriendlyGreeting,
+                createEnthusiasticGreeting
+            ];
+
+            // Pick a random function from the array
+            const randomIndex = Math.floor(Math.random() * greetingFunctions.length);
+            const randomFunction = greetingFunctions[randomIndex];
+
+            return randomFunction(name);
+        };
+
+        console.log("\nBonus - Random greeting:", getRandomGreeting(userName));
+    </script>
+</body>
+</html>

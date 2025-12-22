@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Greeting Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 700px;
+            margin: 50px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .greeting-box {
+            background-color: #f0f7ff;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #667eea;
+        }
+        .greeting {
+            font-size: 24px;
+            color: #333;
+            margin: 10px 0;
+        }
+        .info {
+            background-color: #fff3cd;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Greeting Generator</h1>
+        <div id="greetings">
+            <!-- Greetings will be inserted here -->
+        </div>
+        <div class="info">
+            <strong>Open the console to see the code in action!</strong>
+        </div>
+    </div>
+
+    <script>
+        /*
+        MINI PROJECT INSTRUCTIONS:
+
+        Create a greeting generator with multiple functions!
+
+        TODO 1: Create greeting functions
+        - createFormalGreeting(name) - returns "Good day, [name]. How do you do?"
+        - createCasualGreeting(name) - returns "Hey [name]! What's up?"
+        - createFriendlyGreeting(name) - returns "Hi [name]! Great to see you!"
+        - createEnthusiasticGreeting(name) - returns "OMG [name]!!! So happy to meet you!"
+
+        TODO 2: Create a function that generates the current time greeting
+        - getTimeGreeting() - returns "Good morning/afternoon/evening" based on hour
+        - HINT: Use new Date().getHours() to get current hour (0-23)
+        - Morning: 5-11, Afternoon: 12-17, Evening: 18-23, Night: 0-4
+
+        TODO 3: Create a personalized greeting function
+        - personalizedGreeting(name, age, city) - returns a complete greeting
+        - Example: "Hello Alex! You are 16 years old and live in New York. Welcome!"
+
+        TODO 4: Display all greetings on the page
+        - Get the #greetings div
+        - Create HTML with all different greeting styles
+        - Use innerHTML to display them
+
+        BONUS: Add a random greeting selector!
+        - Create an array of all greeting functions
+        - Pick a random one and display it
+
+        EXAMPLE OUTPUT:
+        Formal: Good day, Sarah. How do you do?
+        Casual: Hey Sarah! What's up?
+        Friendly: Hi Sarah! Great to see you!
+        Enthusiastic: OMG Sarah!!! So happy to meet you!
+        Time-based: Good afternoon, Sarah!
+        Personalized: Hello Sarah! You are 16 years old and live in Boston. Welcome!
+        */
+
+        // TODO: Write your functions here
+        const userName = "Sarah";
+        const userAge = 16;
+        const userCity = "Boston";
+
+
+        // TODO: Create your greeting functions
+
+
+        // TODO: Display greetings on the webpage
+
+
+        console.log("Greeting generator ready! Add your functions.");
+    </script>
+</body>
+</html>
