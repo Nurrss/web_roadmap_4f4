@@ -1,261 +1,262 @@
-# Lesson 7: Responsive Design + Mobile-first
+# Lesson 8: Polish + Deployment (GitHub Pages)
 
 **Duration**: 3 hours
 **Difficulty**: Intermediate
 
 ## Learning Objectives
-- [ ] Understand responsive design principles
-- [ ] Master CSS media queries
-- [ ] Implement mobile-first design approach
-- [ ] Use responsive units (rem, em, %, vw, vh)
-- [ ] Make navigation responsive with hamburger menu concept
-- [ ] Test across different screen sizes
+- [ ] Add smooth transitions and animations
+- [ ] Implement box-shadow for depth
+- [ ] Polish hover states and micro-interactions
+- [ ] Optimize performance (CSS minification concepts)
+- [ ] Deploy portfolio to GitHub Pages
+- [ ] Set up custom domain (optional)
 
-## Part 1: Theory (30 minutes)
+## Part 1: Theory (25 minutes)
 
-### What is Responsive Design?
-Responsive design ensures your website looks good and functions well on all devices - from phones to tablets to desktops.
-
-### Mobile-First Approach
-Start with mobile styles as the base, then add complexity for larger screens:
+### CSS Transitions
+Add smooth animations between states:
 
 ```css
-/* Mobile styles (base) - NO media query needed */
-.container {
-  padding: 20px;
-  width: 100%;
+.button {
+  background-color: #38bdf8;
+  transition: all 0.3s ease;
+  /* property | duration | timing-function */
 }
 
-/* Tablet and up */
-@media (min-width: 768px) {
-  .container {
-    padding: 40px;
-    max-width: 720px;
-  }
-}
-
-/* Desktop and up */
-@media (min-width: 1024px) {
-  .container {
-    max-width: 960px;
-  }
+.button:hover {
+  background-color: #0ea5e9;
+  transform: scale(1.05);
 }
 ```
 
-### Common Breakpoints
-```css
-/* Mobile: default (no media query) */
-/* Tablet: 768px and up */
-/* Desktop: 1024px and up */
-/* Large Desktop: 1280px and up */
+**Timing functions**:
+- `ease`: slow start, fast middle, slow end (default)
+- `linear`: constant speed
+- `ease-in`: slow start
+- `ease-out`: slow end
+- `ease-in-out`: slow start and end
 
-@media (min-width: 768px) { /* Tablet */ }
-@media (min-width: 1024px) { /* Desktop */ }
-@media (min-width: 1280px) { /* Large Desktop */ }
+### Box Shadow
+Add depth and elevation:
+
+```css
+.card {
+  /* x-offset | y-offset | blur | spread | color */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.card:hover {
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* Multiple shadows */
+.fancy {
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.12),
+    0 1px 2px rgba(0, 0, 0, 0.24);
+}
 ```
 
-### Responsive Units
+### Transform Property
 ```css
-/* Relative to font size */
 .element {
-  padding: 1rem;     /* Relative to root font-size (usually 16px) */
-  margin: 2em;       /* Relative to element's font-size */
-}
+  transform: translateX(10px);    /* Move horizontally */
+  transform: translateY(-5px);    /* Move vertically */
+  transform: scale(1.1);          /* Grow 110% */
+  transform: rotate(45deg);       /* Rotate 45 degrees */
 
-/* Relative to viewport */
-.hero {
-  height: 100vh;     /* 100% of viewport height */
-  width: 100vw;      /* 100% of viewport width */
-  font-size: 5vw;    /* 5% of viewport width */
-}
-
-/* Percentage */
-.column {
-  width: 50%;        /* 50% of parent width */
+  /* Combine multiple transforms */
+  transform: translateY(-5px) scale(1.05);
 }
 ```
 
-### Media Query Syntax
+### CSS Variables for Theming
 ```css
-/* Min-width (mobile-first) */
-@media (min-width: 768px) {
-  /* Styles for screens 768px and wider */
+:root {
+  --primary-color: #38bdf8;
+  --bg-dark: #0f172a;
+  --transition-speed: 0.3s;
 }
 
-/* Max-width (desktop-first) */
-@media (max-width: 767px) {
-  /* Styles for screens up to 767px */
-}
-
-/* Range */
-@media (min-width: 768px) and (max-width: 1023px) {
-  /* Styles for tablet only */
+.button {
+  background-color: var(--primary-color);
+  transition: all var(--transition-speed) ease;
 }
 ```
 
 ## Part 2: Practice (2 hours)
 
-### Task 1: Make Grid Layout Responsive (45 min)
-Update your CSS Grid layout to work on mobile:
+### Task 1: Enhanced Transitions (30 min)
+Add smooth transitions throughout:
 
 ```css
-/* Mobile-first: single column by default */
-.grid-layout {
-  display: grid;
-  grid-template-areas:
-    "header"
-    "main"
-    "sidebar"
-    "footer";
-  grid-template-columns: 1fr;
-  min-height: 100vh;
+/* Smooth all interactive elements */
+a, button, .card, .gallery-item, .nav-links a {
+  transition: all 0.3s ease;
 }
 
-/* Tablet and up: show sidebar */
-@media (min-width: 768px) {
-  .grid-layout {
-    grid-template-areas:
-      "header header"
-      "sidebar main"
-      "footer footer";
-    grid-template-columns: 250px 1fr;
-  }
+/* Specific transitions */
+.card {
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
 }
 ```
 
-### Task 2: Responsive Navigation (45 min)
-Make navigation stack on mobile:
+### Task 2: Improved Box Shadows (30 min)
+Add depth with layered shadows:
 
 ```css
-/* Mobile: stacked navigation */
+.card {
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.card:hover {
+  box-shadow:
+    0 10px 30px rgba(56, 189, 248, 0.2),
+    0 0 0 1px rgba(56, 189, 248, 0.1);
+}
+
 .navbar {
-  flex-direction: column;
-  padding: 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
 }
 
-.nav-links {
-  flex-direction: column;
-  gap: 10px;
-  width: 100%;
-}
-
-.nav-links a {
-  width: 100%;
-  text-align: center;
-}
-
-/* Desktop: horizontal navigation */
-@media (min-width: 768px) {
-  .navbar {
-    flex-direction: row;
-    justify-content: space-between;
-    padding: 20px 40px;
-  }
-
-  .nav-links {
-    flex-direction: row;
-    gap: 30px;
-    width: auto;
-  }
-
-  .nav-links a {
-    width: auto;
-  }
+figure img {
+  box-shadow:
+    0 10px 30px rgba(56, 189, 248, 0.3),
+    0 0 0 4px #38bdf8;
 }
 ```
 
-### Task 3: Responsive Typography (30 min)
-Use fluid typography with clamp():
-
+### Task 3: Add Subtle Animations (30 min)
 ```css
-/* Mobile base */
-body {
-  font-size: 16px;
+/* Fade in animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-h1 {
-  font-size: clamp(24px, 5vw, 48px);
-  /* min: 24px, preferred: 5vw, max: 48px */
+section {
+  animation: fadeIn 0.6s ease;
 }
 
-h2 {
-  font-size: clamp(20px, 4vw, 32px);
+/* Pulse animation for CTA */
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
 }
 
-p {
-  font-size: clamp(16px, 2vw, 18px);
+.cta-button {
+  animation: pulse 2s infinite;
 }
 ```
 
-### Task 4: Responsive Images and Gallery (30 min)
-Ensure images scale properly:
+### Task 4: Deploy to GitHub Pages (30 min)
 
+**Step 1: Create GitHub repository**
+```bash
+# Initialize git if not already
+git init
+git add .
+git commit -m "Initial commit: complete portfolio"
+
+# Create repo on GitHub.com, then:
+git remote add origin https://github.com/username/portfolio.git
+git push -u origin main
+```
+
+**Step 2: Enable GitHub Pages**
+1. Go to repository Settings
+2. Scroll to "Pages" section
+3. Source: Deploy from branch
+4. Branch: Select `main` and `/root`
+5. Click Save
+
+**Step 3: Wait for deployment**
+- GitHub will build your site (1-2 minutes)
+- Your site will be live at: `https://username.github.io/portfolio`
+
+**Step 4: Test your live site**
+- Visit the URL
+- Test on mobile devices
+- Share with friends!
+
+### Task 5: Performance Tips (Optional)
 ```css
-/* Images responsive by default */
-img {
-  max-width: 100%;
-  height: auto;
+/* Use will-change for animated elements */
+.card:hover {
+  will-change: transform;
 }
 
-/* Gallery: 1 column mobile, 2 tablet, 3 desktop */
-.gallery-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 20px;
-}
+/* Optimize images (before uploading) */
+- Compress images to < 200KB
+- Use WebP format when possible
+- Lazy load images below the fold
 
-@media (min-width: 768px) {
-  .gallery-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 1024px) {
-  .gallery-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
+/* Minify CSS for production */
+- Use online tools or build tools
+- Remove comments and whitespace
+- Combine multiple CSS files
 ```
 
-### Task 5: Hide Sidebar on Mobile (15 min)
-```css
-/* Hide sidebar on mobile */
-.sidebar {
-  display: none;
-}
+## Part 3: GitHub Pages Deployment Guide (20 minutes)
 
-@media (min-width: 768px) {
-  .sidebar {
-    display: block;
-  }
-}
+### Method 1: Deploy from main branch
+```bash
+# Make sure all changes are committed
+git status
+git add .
+git commit -m "feat: final polish and deployment ready"
+
+# Push to GitHub
+git push origin main
+
+# Enable Pages in GitHub Settings > Pages
+# Select main branch, /root folder
 ```
 
-### Task 6: Test Responsiveness
-1. Open DevTools (F12)
-2. Click device toolbar icon
-3. Test on different device sizes:
-   - iPhone SE (375px)
-   - iPad (768px)
-   - Desktop (1024px+)
-4. Check that:
-   - Layout doesn't break
-   - Text is readable
-   - Navigation is usable
-   - Images don't overflow
+### Method 2: Deploy specific lesson branch
+```bash
+# If you want to deploy lesson-08 specifically
+git checkout lesson-08
+git push origin lesson-08
+
+# In GitHub Settings > Pages
+# Select lesson-08 branch instead of main
+```
+
+### Custom Domain (Optional)
+1. Buy domain (e.g., from Namecheap)
+2. In repo, create file: `CNAME`
+3. Add your domain: `www.yourdomain.com`
+4. Configure DNS:
+   - Add A records pointing to GitHub IPs
+   - Add CNAME record pointing to `username.github.io`
+5. Enable HTTPS in GitHub Pages settings
 
 ## Review Checklist
-- [ ] Layout adapts to mobile, tablet, and desktop
-- [ ] Navigation is usable on all screen sizes
-- [ ] Typography scales appropriately
-- [ ] Images are responsive
-- [ ] Sidebar hidden on mobile, visible on desktop
-- [ ] No horizontal scrolling on mobile
-- [ ] Tested in browser DevTools at multiple sizes
+- [ ] All interactive elements have smooth transitions
+- [ ] Cards and sections have appropriate box-shadows
+- [ ] Hover states are polished and consistent
+- [ ] Site is deployed to GitHub Pages
+- [ ] Live URL works and is mobile-responsive
+- [ ] Images are optimized
+- [ ] CSS is clean and organized
 
 ## Next Lesson Preview
-**Lesson 8**: Polish with transitions, shadows, and deploying to GitHub Pages
+**Lesson 9**: Forms and basic interactivity (contact form, validation)
 
 ```bash
-git checkout lesson-08
+git checkout lesson-09
 ```
